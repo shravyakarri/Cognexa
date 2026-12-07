@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "conversationId": "conv-123",
+    "citations": [
+      { "source_id": "src-1", "title": "CPU Scheduling" }
+    ],
+    "is_uncertain": false,
+    "mode": "explain",
+    "action": {
+      "type": "OPEN_RESOURCE",
+      "payload": { "resourceId": "res-1" }
+    }
+  },
+  "token": {
+    "text": "Hello "
+  },
+  "done": {},
+  "error": {
+    "message": "Unable to complete response right now."
+  }
+}

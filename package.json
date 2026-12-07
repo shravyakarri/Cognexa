@@ -1,0 +1,13 @@
+{
+  "name": "cognexa",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cognexa — AI-powered GATE learning companion",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @cognexa/web dev",
+    "dev:api": "pnpm --filter @cognexa/api start:dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test"
+  }
+}

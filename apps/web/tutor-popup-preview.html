@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tutor popup preview</title>
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/app.css" />
+  </head>
+  <body>
+    <div id="preview-root"></div>
+    <script type="module">
+      import React from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { GlobalTutorPopup } from '/src/components/tutor/GlobalTutorPopup.tsx';
+
+      const params = new URLSearchParams(location.search);
+      document.documentElement.dataset.theme = params.get('theme') || 'light';
+      window.fetch = async () => ({
+        ok: true,
+        json: async () => [
+          { id: 'conversation-1', title: 'Explain Round Robin CPU scheduling with an example', updatedAt: new Date().toISOString() },
+          { id: 'conversation-2', title: 'Explain Round Robin CPU scheduling with an example', updatedAt: new Date(Date.now() - 86400000).toISOString() },
+          { id: 'conversation-3', title: '', firstUserMessage: 'What is a deadlock?', updatedAt: new Date(Date.now() - 259200000).toISOString() },
+        ],
+      });
+
+      createRoot(document.getElementById('preview-root')).render(
+        React.createElement(GlobalTutorPopup, {
+          apiUrl: 'http://localhost:3000',
+          token: 'preview-token',
+          isOpen: true,
+          onClose: () => {},
+        }),
+      );
+      if (params.get('expand') === '1') {
+        setTimeout(() => document.querySelector('[aria-label="Expand tutor"]')?.click(), 100);
+      }
+      if (params.get('history') === '1') {
+        setTimeout(() => document.querySelector('[aria-label="History"]')?.click(), 100);
+      }
+      if (params.get('inspect') === '1') {
+        setTimeout(() => {
+          const selectors = [
+            '.tutor-popup',
+            '.tutor-popup-header',
+            '.tutor-popup-controls',
+            '.tutor-popup-main',
+            '.tutor-chat-column',
+            '.tutor-message-area',
+            '.tutor-message-log',
+            '.tutor-composer',
+            '.tutor-composer-input',
+            '.tutor-composer-input textarea',
+            '.tutor-send-button',
+          ];
+          const geometry = Object.fromEntries(selectors.map((selector) => {
+            const element = document.querySelector(selector);
+            if (!element) return [selector, null];
+            const rect = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            return [selector, {
+              x: rect.x,
+              width: rect.width,
+              right: rect.right,
+              scrollWidth: element.scrollWidth,
+              display: style.display,
+              position: style.position,
+              minWidth: style.minWidth,
+              flex: style.flex,
+            }];
+          }));
+          const report = document.createElement('pre');
+          report.id = 'preview-geometry';
+          report.textContent = JSON.stringify(geometry);
+          report.style.position = 'fixed';
+          report.style.top = '60px';
+          report.style.left = '0';
+          report.style.zIndex = '999';
+          report.style.maxWidth = '100vw';
+          report.style.maxHeight = '50vh';
+          report.style.overflow = 'auto';
+          report.style.background = 'white';
+          report.style.color = 'black';
+          document.body.append(report);
+        }, 500);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+.cognexa-logo {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.cognexa-logo__arc {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 0;
+  transform-origin: center;
+}
+
+.cognexa-logo--animated .cognexa-logo__arc {
+  animation: cognexa-arc-flow 2.8s ease-in-out infinite;
+}
+
+.cognexa-logo--animated .cognexa-logo__node {
+  transform-origin: 48px 32px;
+  animation: cognexa-node-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes cognexa-arc-flow {
+  0%, 100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  50% {
+    stroke-dashoffset: 28;
+    opacity: 0.9;
+  }
+}
+
+@keyframes cognexa-node-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cognexa-logo--animated .cognexa-logo__arc,
+  .cognexa-logo--animated .cognexa-logo__node {
+    animation: none;
+  }
+}
+
+.cognexa-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.cognexa-loader--fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  gap: var(--space-3);
+}
+
+.cognexa-loader--ai {
+  color: var(--color-ai-text);
+}
+
+.cognexa-loader__label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cognexa-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
